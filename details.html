@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link href="style.css" rel="stylesheet" type="text/css">
+    <link rel="icon" type="image/x-icon" href="icon.jpg">
+    <title>THE DEETS</title>
+    <style>
+        /* Hides the party details until the password is entered */
+        #secret-content {
+            display: none;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0; /* Stretches to all four edges */
+            border: 4px solid #ed8a00; /* Thickness, style, color */
+            pointer-events: none; /* Lets users click through the border */
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. Password Screen (shown first) -->
+    <div id="lock-screen">
+        <h2>Hold up! VIPs only.</h2>
+        <p>Enter the secret password to see the party details:</p>
+        <input type="password" id="password-input" placeholder="Enter password...">
+        <button onclick="checkPassword()">Unlock</button>
+        <p id="error-msg" style="color: red; display: none;">Wrong password! Try again.</p>
+    </div>
+
+    <!-- 2. Your Actual Party Details (hidden until unlocked) -->
+    <div id="secret-content">
+        <img class="group" src="cake.jpg" alt="All of us!!" width="350" height="400">
+        <h3><em>DETAILS</em></h3>
+        <p><b>Date:</b> 19th (12pm) - 20th (12pm) December, 2026</p>
+        <p><b>Address:</b> 34 Park Orchard Drive, Pakenham, VIC</p>
+        <p><b>Activities:</b></p>
+        <ul>
+            <li>Meet at my house at <u>2pm</u>, give or take</li>
+            <li>Chit, chat, chill (Athmeka requested to bring all her goated board games 🤗)</li>
+            <li>Demolish a cake</li>
+            <li>Leave for <u>Rush Escape Room at 6:15pm</u></li>
+            <li>Have fun there</li>
+            <li>Dinner at <u>Chadstone</u></li>
+            <li>Come home get ready to SLEEEEP (but rlly just talk till like 2am)</li>
+            <li>Sleep for real</li>
+            <li>Wake up feeling hungover</li>
+            <li>Breakfast then you get out of my house (or stay I don't really care)</li>
+        </ul>
+        <p><b>Bring:</b> pj's, a change of clothes if you want, toiletries and stuff, your phone so I can spam it, and a positive attitude!</p>
+        <button onclick="window.location.href = 'rsvp.html';">CLICK FOR RSVP</button>
+    </div>
+
+    <script>
+        // Change "birthday2026" to whatever password you want to give your friends
+        const SECRET_PASSWORD = "grassesoftheamazon";
+
+        function checkPassword() {
+            const entered = document.getElementById("password-input").value;
+
+            if (entered === SECRET_PASSWORD) {
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("secret-content").style.display = "block";
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        // Allows pressing "Enter" inside the password box
+        document.getElementById("password-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>

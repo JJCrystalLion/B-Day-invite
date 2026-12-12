@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet" type="text/css">
+    <link rel="icon" type="image/x-icon" href="icon.jpg">
+    <title>CONFIRMED BOOYAH</title>
+    <style>
+        body::before {
+    content: "";
+    position: fixed;
+    inset: 0; /* Stretches to all four edges */
+    border: 4px solid #0800ed; /* Thickness, style, color */
+    pointer-events: none; /* Lets users click through the border */
+    z-index: 9999;
+  }
+    </style>
+</head>
+<body>
+    <p>Yayyy, looking forward to seeing you there!</p>
+    <p>Message me <em>(0492 167 005)</em> or my mum <em>(0402 494 652)</em> the secret code "😎=🤓" to confirm you can come.</p>
+    <img src="llama.jpg" width="100%">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script>
+        window.addEventListener("load", () => {
+            const duration = 3 * 1000; // Rains for 5 seconds
+            const end = Date.now() + duration;
+            const colours = ["#ff0000", "#0000ff", "#00ff00", "#ff00bb", "#ff8800"];
+
+            (function frame() {
+                confetti({
+                    particleCount: 8,
+                    angle: 90,
+                    spread: 180,
+                    startVelocity: 80, // Low velocity so it falls gently instead of shooting out
+                    gravity: 0.8,
+                    ticks: 500,
+                    origin: {
+                        x: Math.random(), // Spawns across the full width of the top edge
+                        y: -0.1 // Starts just above the top of the screen
+                    },
+                    colors: colours
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        });
+    </script>
+
+</body>
+</html>

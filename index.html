@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet" type="text/css">
+    <title>You Are Invited</title>
+    <link href="style.css" rel="stylesheet" type="text/css">
+    <link rel="icon" type="image/x-icon" href="icon.jpg">
+    <style>
+        body::before {
+    content: "";
+    position: fixed;
+    inset: 0; /* Stretches to all four edges */
+    border: 4px solid #ed00de; /* Thickness, style, color */
+    pointer-events: none; /* Lets users click through the border */
+    z-index: 9999;
+  }
+        </style>
+</head>
+<body>
+    <img class="group" src="Untitled design (20).png" alt="All of us!!" width="590" height="630">
+    <h2>You are invited to my birthday party.</h2>
+    <p>What does that entail? I hear you ask</p>
+    <button onclick="window.location.href = 'details.html';">CLICK FOR DETAILS</button>
+    <br>
+    <br>
+    <br>
+    <br>
+    <img src="simpson.gif" width="30%">
+
+    <script>
+        const colours = ["#ff0000", "#0000ff", "#0ff00", "#ff00bb", "#ff8800"];
+        let index = 0;
+    
+        setInterval(() => {
+          document.body.style.color = colours[index];
+          index = (index + 1) % colours.length;
+        }, 1000);
+      </script>
+</body>
+</html>
