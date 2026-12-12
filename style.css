@@ -31,3 +31,7 @@ button {
 #no {
     background-color: red;
 }
+
+img {
+    max-width: 100%;
+}
